@@ -77,7 +77,7 @@ async function rarity(s, practice) {
     const q = `lat=${where.lat}&lng=${where.lng}&radius=50&per_page=0`;
     const [one, all] = await Promise.all([inat(`observations?taxon_name=${encodeURIComponent(s.sci)}&${q}`), inat(`observations?taxon_id=1&${q}`)]);
     if (all.total_results > 500) return {
-      rare: one.total_results / all.total_results < .0003,
+      rare: one.total_results / all.total_results < .0012,
       why: `${one.total_results.toLocaleString("en")} sightings within 50 km of you`
     };
   } catch {}
