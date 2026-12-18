@@ -306,4 +306,4 @@ if (new URLSearchParams(location.search).has("reset")) { localStorage.removeItem
 let played; try { played = localStorage.getItem(TUTORIAL); } catch {}
 played ? home() : tutorial();
 sync().then(() => { if ($(".tab-home")) home(); }).catch(() => {});
-loadAI().catch(() => { const el = $("#ai"); if (el) el.textContent = "The animal AI did not load. It will try again when you scan."; });
+loadAI().then(loadBio).catch(() => { const el = $("#ai"); if (el) el.textContent = "The animal AI did not load. It will try again when you scan."; });

@@ -9,17 +9,19 @@ Snap real animals. Collect every species.
 
 | Feature | Why the game needs it | Off the shelf | Built for WildGet |
 | --- | --- | --- | --- |
-| AI with evals | If the AI names the wrong animal, players stop trusting the game | CLIP ViT-B/16, Transformers.js | 44-species list, "no animal" check, 75% rule, 20-photo test |
+| AI with evals | If the AI names the wrong animal, players stop trusting the game | BioCLIP 2, CLIP ViT-B/16, Transformers.js | 44-species list, "no animal" check, 75% rule, 20-photo test |
 | External integration | Finding a rare animal is the reason to go further outside | iNaturalist API | Rarity rule, backup when the API is down |
 
-Result on 18 December 2026: 16 of 20 right on the first guess, 19 of 20 in the top 3, $0 per scan. One photo can change between devices.
+Results on 18 December 2026, 20 photos, $0 per scan:
 
-Five of the first 20 photos were replaced because they did not show the animal (for example, only feathers). We chose the new ones before running the AI.
-
-| Model | First guess | Top 3 | Photos without an animal it rejected |
+| Where | AI | First guess | Not sure, asks the player |
 | --- | --- | --- | --- |
-| CLIP ViT-B/16 (live, in the browser) | 16/20 | 19/20 | 12/12 (run on a laptop) |
-| BioCLIP 2 (run on a laptop) | 20/20 | 20/20 | 0/12 |
+| Computers | CLIP checks for an animal, BioCLIP 2 names it | 20/20 | 0/20 |
+| Phones | CLIP does both | 16/20 | 7/20 |
+
+BioCLIP 2 (MIT licence, by the Imageomics Institute) is about 300 MB, so phones do not load it. Alone, it saw an animal in 12 of 12 photos that had none. That is why CLIP checks first. Add `?ai=small` to the address to use only CLIP.
+
+Five of the first 20 photos were replaced because they did not show the right animal (for example, only feathers). We chose the new ones before running the AI.
 
 ## Where things are
 

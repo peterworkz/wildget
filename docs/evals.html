@@ -5,16 +5,17 @@
 <p>We know the right answer for every photo. The AI passes a photo only if its first guess is correct. Every photo clearly shows the animal, and none were used to set up the AI.</p>
 <div class="stats"><div><div class="n" id="rate"></div>right on the first guess</div><div><div class="n" id="top3"></div>right in the top 3</div><div><div class="n" id="ms"></div>per photo (95% are faster)</div><div><div class="n">$0</div>AI cost per photo</div></div>
 <button id="run">Run the test live</button> <span id="st" role="status"></span><div id="g"></div>
-<p style="margin-top:32px">The AI (CLIP ViT-B/16) runs on the player’s device, so a scan costs nothing. Photos: CC0, from iNaturalist.</p></main>
+<p style="margin-top:32px">On computers, CLIP checks that there is an animal and BioCLIP 2 names the species. Phones use CLIP for both, and a smaller AI is less accurate (16 of 20). Everything runs on the player’s device, so a scan costs nothing. Photos: CC0, from iNaturalist.</p></main>
 <script src="data.js"></script><script src="ai.js"></script><script>
 let cases, res;
+function showBig(){if(BIG&&!bio&&!bioFailed){$("#st").textContent=`Loading BioCLIP 2: ${bioProgress}% of about 300 MB`;setTimeout(showBig,400)}}
 function draw(){const done=res.filter(Boolean),ok=done.filter(r=>r.pass).length,t3=done.filter(r=>r.top3).length,ms=done.map(r=>r.ms).sort((a,b)=>a-b);
  $("#rate").textContent=`${ok}/${done.length}`;$("#top3").textContent=`${t3}/${done.length}`;$("#ms").textContent=ms.length?(ms[Math.ceil(ms.length*.95)-1]/1000).toFixed(1)+" s":"-";
  $("#g").innerHTML=cases.map((c,i)=>{const r=res[i];return `<div class="c ${r?(r.pass?"":"x"):"w"}"><img src="${c.file}" alt="${c.expected}"><div><b>${c.expected}</b>${r?(r.pass?"Passed":"Failed. AI said: "+r.said)+`<br>${r.sure}% sure`:"Waiting"}<br><a href="${c.source}">Photo source</a></div></div>`}).join("")}
-async function runAll(){const b=$("#run");b.disabled=true;$("#st").textContent="Loading the AI...";try{await loadAI();res=cases.map(()=>null);draw();
+async function runAll(){const b=$("#run");b.disabled=true;$("#st").textContent="Loading the AI...";try{await loadAI();showBig();await loadBio();res=cases.map(()=>null);draw();
  const warm=await loadImg(cases[0].file);await identify(square(warm,warm.naturalWidth,warm.naturalHeight));
  for(let i=0;i<cases.length;i++){$("#st").textContent=`Photo ${i+1} of ${cases.length}`;const im=await loadImg(cases[i].file),t=performance.now(),r=await identify(square(im,im.naturalWidth,im.naturalHeight)),ms=Math.round(performance.now()-t),e=cases[i].expected;
- res[i]={said:r.isAnimal?r.top[0].s.name:"No animal found",pass:r.isAnimal&&r.top[0].s.name===e,top3:r.isAnimal&&r.top.some(g=>g.s.name===e),sure:Math.round(r.top[0].p*100),ms};draw()}$("#st").textContent="Done"}catch(e){console.error(e);$("#st").textContent="The AI did not load. Check your internet and try again."}b.disabled=false;return res}
+ res[i]={said:r.isAnimal?r.top[0].s.name:"No animal found",pass:r.isAnimal&&r.top[0].s.name===e,top3:r.isAnimal&&r.top.some(g=>g.s.name===e),sure:Math.round(r.top[0].p*100),ms};draw()}$("#st").textContent="Done with "+(bio?"BioCLIP 2":"CLIP")}catch(e){console.error(e);$("#st").textContent="The AI did not load. Check your internet and try again."}b.disabled=false;return res}
 $("#run").onclick=runAll;
 (async()=>{cases=await(await fetch("evals/cases.json")).json();try{res=await(await fetch("evals/results.json")).json()}catch{res=cases.map(()=>null)}draw()})();
 </script></body></html>
