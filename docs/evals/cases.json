@@ -1,0 +1,122 @@
+[
+ {
+  "file": "evals/erithacus-rubecula.jpg",
+  "expected": "European robin",
+  "sci": "Erithacus rubecula",
+  "source": "https://www.inaturalist.org/observations/203563707"
+ },
+ {
+  "file": "evals/parus-major.jpg",
+  "expected": "Great tit",
+  "sci": "Parus major",
+  "source": "https://www.inaturalist.org/observations/89447154"
+ },
+ {
+  "file": "evals/cyanistes-caeruleus.jpg",
+  "expected": "Blue tit",
+  "sci": "Cyanistes caeruleus",
+  "source": "https://www.inaturalist.org/observations/14895090"
+ },
+ {
+  "file": "evals/passer-domesticus.jpg",
+  "expected": "House sparrow",
+  "sci": "Passer domesticus",
+  "source": "https://www.inaturalist.org/observations/162138543"
+ },
+ {
+  "file": "evals/columba-livia.jpg",
+  "expected": "City pigeon",
+  "sci": "Columba livia",
+  "source": "https://www.inaturalist.org/observations/197623810"
+ },
+ {
+  "file": "evals/turdus-merula.jpg",
+  "expected": "Eurasian blackbird",
+  "sci": "Turdus merula",
+  "source": "https://www.inaturalist.org/observations/49130042"
+ },
+ {
+  "file": "evals/pica-pica.jpg",
+  "expected": "Eurasian magpie",
+  "sci": "Pica pica",
+  "source": "https://www.inaturalist.org/observations/20452544"
+ },
+ {
+  "file": "evals/myiopsitta-monachus.jpg",
+  "expected": "Monk parakeet",
+  "sci": "Myiopsitta monachus",
+  "source": "https://www.inaturalist.org/observations/155673833"
+ },
+ {
+  "file": "evals/anas-platyrhynchos.jpg",
+  "expected": "Mallard",
+  "sci": "Anas platyrhynchos",
+  "source": "https://www.inaturalist.org/observations/108745836"
+ },
+ {
+  "file": "evals/larus-michahellis.jpg",
+  "expected": "Yellow-legged gull",
+  "sci": "Larus michahellis",
+  "source": "https://www.inaturalist.org/observations/178511838"
+ },
+ {
+  "file": "evals/ardea-cinerea.jpg",
+  "expected": "Grey heron",
+  "sci": "Ardea cinerea",
+  "source": "https://www.inaturalist.org/observations/137783090"
+ },
+ {
+  "file": "evals/alcedo-atthis.jpg",
+  "expected": "Common kingfisher",
+  "sci": "Alcedo atthis",
+  "source": "https://www.inaturalist.org/observations/196906882"
+ },
+ {
+  "file": "evals/upupa-epops.jpg",
+  "expected": "Eurasian hoopoe",
+  "sci": "Upupa epops",
+  "source": "https://www.inaturalist.org/observations/334824218"
+ },
+ {
+  "file": "evals/sciurus-vulgaris.jpg",
+  "expected": "Red squirrel",
+  "sci": "Sciurus vulgaris",
+  "source": "https://www.inaturalist.org/observations/66085342"
+ },
+ {
+  "file": "evals/vulpes-vulpes.jpg",
+  "expected": "Red fox",
+  "sci": "Vulpes vulpes",
+  "source": "https://www.inaturalist.org/observations/257569881"
+ },
+ {
+  "file": "evals/felis-catus.jpg",
+  "expected": "Domestic cat",
+  "sci": "Felis catus",
+  "source": "https://www.inaturalist.org/observations/91913552"
+ },
+ {
+  "file": "evals/podarcis-muralis.jpg",
+  "expected": "Common wall lizard",
+  "sci": "Podarcis muralis",
+  "source": "https://www.inaturalist.org/observations/317044496"
+ },
+ {
+  "file": "evals/apis-mellifera.jpg",
+  "expected": "Honey bee",
+  "sci": "Apis mellifera",
+  "source": "https://www.inaturalist.org/observations/4628101"
+ },
+ {
+  "file": "evals/coccinella-septempunctata.jpg",
+  "expected": "Seven-spot ladybird",
+  "sci": "Coccinella septempunctata",
+  "source": "https://www.inaturalist.org/observations/141609961"
+ },
+ {
+  "file": "evals/vanessa-atalanta.jpg",
+  "expected": "Red admiral butterfly",
+  "sci": "Vanessa atalanta",
+  "source": "https://www.inaturalist.org/observations/402005609"
+ }
+]

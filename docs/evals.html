@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WildGet AI test</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0E2A1E;color:#EEF5EE;font:16px/1.5 Inter,system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:36px 20px 60px}h1,.n{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}h1{font-size:40px}a{color:#8FD16A}p{color:#B9D3C2;max-width:70ch}.stats{display:flex;flex-wrap:wrap;gap:14px 48px;margin:26px 0}.n{font-size:44px;font-weight:700;color:#F2B84B}button{font:600 17px Inter,system-ui,sans-serif;min-height:50px;border:0;border-radius:25px;padding:0 26px;background:#8FD16A;color:#0E2A1E;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #F2B84B;outline-offset:3px}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:28px}.c{background:#16402D;border-radius:18px;overflow:hidden;border:3px solid #8FD16A}.c.x{border-color:#F29A8A}.c.w{border-color:#1E5A3C}.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.c div{padding:10px 12px 14px;font-size:14px}.c b{display:block;font-size:16px}</style></head><body><main>
+<a href="./">Back to the game</a><h1 style="margin-top:14px">AI test: 20 animal photos</h1>
+<p>We know the right answer for every photo. The AI passes a photo only if its first guess is correct. These photos were not used to set up the AI.</p>
+<div class="stats"><div><div class="n" id="rate"></div>right on the first guess</div><div><div class="n" id="top3"></div>right in the top 3</div><div><div class="n" id="ms"></div>per photo (95% are faster)</div><div><div class="n">$0</div>AI cost per photo</div></div>
+<button id="run">Run the test live</button> <span id="st" role="status"></span><div id="g"></div>
+<p style="margin-top:32px">The AI (CLIP ViT-B/16) runs on the player’s device, so a scan costs nothing. Photos: CC0, from iNaturalist.</p></main>
+<script src="data.js"></script><script src="ai.js"></script><script>
+let cases, res;
+function draw(){const done=res.filter(Boolean),ok=done.filter(r=>r.pass).length,t3=done.filter(r=>r.top3).length,ms=done.map(r=>r.ms).sort((a,b)=>a-b);
+ $("#rate").textContent=`${ok}/${done.length}`;$("#top3").textContent=`${t3}/${done.length}`;$("#ms").textContent=ms.length?(ms[Math.ceil(ms.length*.95)-1]/1000).toFixed(1)+" s":"-";
+ $("#g").innerHTML=cases.map((c,i)=>{const r=res[i];return `<div class="c ${r?(r.pass?"":"x"):"w"}"><img src="${c.file}" alt="${c.expected}"><div><b>${c.expected}</b>${r?(r.pass?"Passed":"Failed. AI said: "+r.said)+`<br>${r.sure}% sure`:"Waiting"}<br><a href="${c.source}">Photo source</a></div></div>`}).join("")}
+async function runAll(){const b=$("#run");b.disabled=true;$("#st").textContent="Loading the AI...";try{await loadAI();res=cases.map(()=>null);draw();
+ const warm=await loadImg(cases[0].file);await identify(square(warm,warm.naturalWidth,warm.naturalHeight));
+ for(let i=0;i<cases.length;i++){$("#st").textContent=`Photo ${i+1} of ${cases.length}`;const im=await loadImg(cases[i].file),t=performance.now(),r=await identify(square(im,im.naturalWidth,im.naturalHeight)),ms=Math.round(performance.now()-t),e=cases[i].expected;
+ res[i]={said:r.isAnimal?r.top[0].s.name:"No animal found",pass:r.isAnimal&&r.top[0].s.name===e,top3:r.isAnimal&&r.top.some(g=>g.s.name===e),sure:Math.round(r.top[0].p*100),ms};draw()}$("#st").textContent="Done"}catch(e){console.error(e);$("#st").textContent="The AI did not load. Check your internet and try again."}b.disabled=false;return res}
+$("#run").onclick=runAll;
+(async()=>{cases=await(await fetch("evals/cases.json")).json();try{res=await(await fetch("evals/results.json")).json()}catch{res=cases.map(()=>null)}draw()})();
+</script></body></html>
