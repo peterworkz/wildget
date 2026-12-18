@@ -1,6 +1,6 @@
 // WildGet backend: serves the game, accounts and libraries (Postgres), and iNaturalist sightings.
 import http from "node:http";
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, readFileSync, statSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { randomBytes, scrypt as _scrypt, timingSafeEqual, createHash } from "node:crypto";
 import { promisify } from "node:util";
@@ -8,6 +8,7 @@ import pg from "pg";
 import { SPECIES } from "./tools/species.mjs";
 
 const scrypt = promisify(_scrypt), ROOT = join(import.meta.dirname, "docs"), PROD = !!process.env.RAILWAY_ENVIRONMENT_NAME;
+const TAXA = JSON.parse(/\{.*\}/s.exec(readFileSync(join(ROOT, "taxa.js"), "utf8"))[0]);
 const db = process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 }) : null;
 db?.on("error", e => console.error("db", e.message));
 let dbReady = false;
@@ -86,7 +87,7 @@ const api = {
     const [lat, lng] = spot(q), sci = q.get("sci");
     if (!SPECIES.some(s => s[1] === sci)) throw new Bad(400, "Unknown species.");
     const at = `lat=${lat}&lng=${lng}&radius=50&per_page=0`;
-    const [one, all] = await Promise.all([inat(`observations?taxon_name=${encodeURIComponent(sci)}&${at}`), inat(`observations?taxon_id=1&${at}`)]);
+    const [one, all] = await Promise.all([inat(`observations?taxon_id=${TAXA[sci]}&${at}`), inat(`observations?taxon_id=1&${at}`)]);
     return { sightings: one.total_results, total: all.total_results };
   },
   "GET /api/place": async (req, res, q) => {

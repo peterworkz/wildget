@@ -3,7 +3,7 @@
   "file": "evals/erithacus-rubecula.jpg",
   "expected": "European robin",
   "sci": "Erithacus rubecula",
-  "source": "https://www.inaturalist.org/observations/203563707"
+  "source": "https://www.inaturalist.org/observations/258652563"
  },
  {
   "file": "evals/parus-major.jpg",
@@ -27,7 +27,7 @@
   "file": "evals/columba-livia.jpg",
   "expected": "City pigeon",
   "sci": "Columba livia",
-  "source": "https://www.inaturalist.org/observations/197623810"
+  "source": "https://www.inaturalist.org/observations/17804031"
  },
  {
   "file": "evals/turdus-merula.jpg",
@@ -39,7 +39,7 @@
   "file": "evals/pica-pica.jpg",
   "expected": "Eurasian magpie",
   "sci": "Pica pica",
-  "source": "https://www.inaturalist.org/observations/20452544"
+  "source": "https://www.inaturalist.org/observations/403092940"
  },
  {
   "file": "evals/myiopsitta-monachus.jpg",
@@ -81,13 +81,13 @@
   "file": "evals/sciurus-vulgaris.jpg",
   "expected": "Red squirrel",
   "sci": "Sciurus vulgaris",
-  "source": "https://www.inaturalist.org/observations/66085342"
+  "source": "https://www.inaturalist.org/observations/392053590"
  },
  {
   "file": "evals/vulpes-vulpes.jpg",
   "expected": "Red fox",
   "sci": "Vulpes vulpes",
-  "source": "https://www.inaturalist.org/observations/257569881"
+  "source": "https://www.inaturalist.org/observations/327531235"
  },
  {
   "file": "evals/felis-catus.jpg",

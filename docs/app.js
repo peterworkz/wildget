@@ -59,7 +59,7 @@ async function inat(path) {
 async function sightings(sci, at) {
   if (SERVER) return call("GET", `/api/rarity?sci=${encodeURIComponent(sci)}&lat=${at.lat}&lng=${at.lng}`);
   const q = `lat=${at.lat}&lng=${at.lng}&radius=50&per_page=0`;
-  const [one, all] = await Promise.all([inat(`observations?taxon_name=${encodeURIComponent(sci)}&${q}`), inat(`observations?taxon_id=1&${q}`)]);
+  const [one, all] = await Promise.all([inat(`observations?taxon_id=${window.WILDGET_TAXA[sci]}&${q}`), inat(`observations?taxon_id=1&${q}`)]);
   return { sightings: one.total_results, total: all.total_results };
 }
 async function placeName(at) {
