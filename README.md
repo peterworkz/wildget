@@ -17,7 +17,7 @@ Results on 18 December 2026, 20 photos, $0 per scan:
 | Where | AI | First guess | Not sure, asks the player |
 | --- | --- | --- | --- |
 | Computers | CLIP checks for an animal, BioCLIP 2 names it | 20/20 | 0/20 |
-| Phones | CLIP does both | 16/20 | 7/20 |
+| Phones | CLIP does both | 16/20 | 6/20 |
 
 BioCLIP 2 (MIT licence, by the Imageomics Institute) is about 300 MB, so phones do not load it. Alone, it saw an animal in 12 of 12 photos that had none. That is why CLIP checks first. Add `?ai=small` to the address to use only CLIP.
 
