@@ -107,7 +107,7 @@ function tutorial() {
     <li><h2>Scan it</h2><p class="soft">Take a photo. The AI tells you the species.</p></li>
     <li><h2>Earn XP</h2><p class="soft">Common animals give 25 XP. Rare animals give 100 XP. You go up a level every 100 XP.</p></li>
     <li><h2>Fill your library</h2><p class="soft">Collect all ${S.length} species. You can remove one if the AI got it wrong.</p></li></ol>
-    <div class="grow"></div><button class="main ok">Start playing</button>`, { ".ok": home }, "tab-help");
+    <div class="grow"></div><a class="center small" href="evals.html">How good is the AI? See the test</a><button class="main ok">Start playing</button>`, { ".ok": home }, "tab-help");
 }
 
 function home() { // A

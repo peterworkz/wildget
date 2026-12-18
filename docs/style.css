@@ -50,3 +50,4 @@ button.danger{border-color:#F29A8A;color:#F9B9AD}
 dialog{margin:auto;background:var(--card);color:var(--text);border:0;border-radius:28px;padding:24px;width:min(340px,calc(100vw - 32px))}dialog[open]{display:grid;gap:16px}dialog::backdrop{background:#06170fcc}
 form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600}input:not([hidden]){font:400 16px Inter,system-ui,sans-serif;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);padding:0 14px;width:100%}.err{color:#F9B9AD}.err:empty{display:none}
 #toast{position:fixed;left:50%;bottom:96px;translate:-50% 220px;width:max-content;text-align:center;background:var(--gold);color:var(--bg);font-weight:600;padding:12px 18px;border-radius:18px;max-width:min(360px,calc(100vw - 32px));transition:translate .3s;z-index:9}#toast.on{translate:-50% 0}
+.center.small[href]{color:var(--green)}
